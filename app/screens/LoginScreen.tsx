@@ -5,8 +5,8 @@ import { login } from '../api';
 import { User } from '../types';
 
 export default function LoginScreen() {
-  const [email, setEmail] = useState('parent@demo.com');
-  const [password, setPassword] = useState('demo123');
+  const [email, setEmail] = useState('parent@example.com');
+  const [password, setPassword] = useState('parent123');
   const [loading, setLoading] = useState(false);
   const navigation = useNavigation<any>();
 

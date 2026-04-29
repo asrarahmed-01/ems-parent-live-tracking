@@ -13,17 +13,24 @@ export default function StudentsScreen() {
 
   useEffect(() => {
     const loadStudents = async () => {
-      try {
-        const res = await getStudents(user?.id || '');
-        if (res.success) {
-          setStudents(res.data || []);
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
+  try {
+    console.log("Fetching students...");
+
+    const res = await getStudents(user?.id || '');
+
+    console.log("API RESPONSE:", res);
+
+    if (res.success) {
+      setStudents(res.data || []);
+    } else {
+      console.log("API ERROR:", res.message);
+    }
+  } catch (err) {
+    console.error("FETCH ERROR:", err);
+  } finally {
+    setLoading(false);
+  }
+};
 
     if (user) loadStudents();
   }, [user]);
